@@ -2,6 +2,7 @@ const assert = require("node:assert");
 const { describe, it } = require("node:test");
 const { partitionBy } = require("./01_split_Array");
 const { orderBy } = require("./02_sort");
+const { difference } = require("./03_difference");
 
 describe("test partitionBy", () => {
     it("should split array based on selector result", () => {
@@ -18,5 +19,14 @@ describe("test orderBy", () => {
     })
     it("should sort elements in descending", () => {
         assert.deepStrictEqual(orderBy(["ant", "elephant", "cat"], word => word.length, "asc"), ['ant', 'cat', 'elephant']);
+    })
+})
+
+describe("test difference", () => {
+    it("should return array with two 1's", () => {
+        assert.deepStrictEqual(difference([3, 1, 2, 1], [2, 3]), [1, 1]);
+    })
+    it("should return empty array", () => {
+        assert.deepStrictEqual(difference([3, 1, 2, 1], [2, 3, 1]), []);
     })
 })
