@@ -3,6 +3,7 @@ const { describe, it } = require("node:test");
 const { partitionBy } = require("./01_split_Array");
 const { orderBy } = require("./02_sort");
 const { difference } = require("./03_difference");
+const { intersection } = require("./04_intersection");
 
 describe("test partitionBy", () => {
     it("should split array based on selector result", () => {
@@ -28,5 +29,14 @@ describe("test difference", () => {
     })
     it("should return empty array", () => {
         assert.deepStrictEqual(difference([3, 1, 2, 1], [2, 3, 1]), []);
+    })
+})
+
+describe("test intersection", () => {
+    it("should return array with 3 and 2", () => {
+        assert.deepStrictEqual(intersection([3, 1, 2, 1], [2, 3, 4]), [3, 2]);
+    })
+    it("should return empty array", () => {
+        assert.deepStrictEqual(intersection([3, 1, 2, 1], [5, 6, 7]), []);
     })
 })
