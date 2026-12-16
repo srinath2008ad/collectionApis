@@ -19,4 +19,6 @@ const partitionBy = function (items, selectKey) {
     return result
 }
 
-console.log(partitionBy([1, 3, 2, 4, 5], n => n % 2))
+module.exports = {
+    partitionBy
+}
