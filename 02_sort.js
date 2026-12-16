@@ -36,4 +36,8 @@ const orderBy = function (items, selectValue, direction) {
 
 }
 
-console.log(orderBy(["ant", "elephant", "cat"], word => word.length, "desc"));
+// console.log(orderBy(["ant", "elephant", "cat"], word => word.length, "desc"));
+
+module.exports = {
+    orderBy
+}
