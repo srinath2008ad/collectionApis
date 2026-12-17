@@ -6,6 +6,7 @@ const { difference } = require("./03_difference");
 const { intersection } = require("./04_intersection");
 const { drop } = require("./05_skip");
 const { take } = require("./06_take");
+const { pick } = require("./07_pick");
 
 describe("test partitionBy", () => {
     it("should split array based on selector result", () => {
@@ -61,5 +62,14 @@ describe("test take", () => {
     })
     it("should return array with all elements", () => {
         assert.deepStrictEqual(take([3, 1, 2, 1], 4), [3, 1, 2, 1]);
+    })
+})
+
+describe("test pick", () => {
+    it("should return object of name and score", () => {
+        assert.deepStrictEqual(pick({ name: "Asha", score: 0, team: "Blue" }, ["name", "score", "city"]), { name: "Asha", score: 0 });
+    })
+    it("should return empty Object", () => {
+        assert.deepStrictEqual(pick({ name: "Asha", score: 0, team: "Blue" }, ["city"]), {});
     })
 })
